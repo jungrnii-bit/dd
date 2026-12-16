@@ -17,9 +17,10 @@
 | `templates/[템플릿] 내부용_캠페인시트_v1.xlsx` | 내부 전용 시트 표준 (단가·정산·시간기록) |
 | `scripts/make_templates.py` | 위 두 템플릿을 만드는 openpyxl 스크립트 |
 | `설치가이드.md` | 설치·운영 가이드 (팀원용) |
-| `2026_1팀_캠페인_공통분석.md` | 과거 캠페인 8건 비교 분석, 표준의 근거 |
 
-파일이 아직 없으면 위 구조에 맞춰 추가합니다.
+이 저장소는 공개 저장소입니다. 실제 광고주·캠페인 분석 자료(예: 캠페인 공통분석 문서)는 여기에 올리지 않고 회사 드라이브에 둡니다.
+
+`Code.gs`의 담당자 목록은 자리표시자(`담당자1`…)입니다. 실제 이름은 대시보드 `설정` 탭에서 바꿉니다.
 
 ## 시스템 구조
 
@@ -54,8 +55,10 @@
 Apps Script는 여기서 직접 실행할 수 없습니다. 바꾼 뒤에는 최소한 아래를 돌립니다.
 
 ```bash
-node --check Code.gs
+cp Code.gs /tmp/check.js && node --check /tmp/check.js
 ```
+
+(`node --check`는 `.gs` 확장자를 읽지 못해서 `.js`로 복사해 검사합니다.)
 
 - 순수 함수(`buildTables_`, `monthKey_` 등)는 node `vm`에 `Code.gs`를 불러와 샘플 행으로 테스트합니다. 날짜 판별은 `instanceof Date` 대신 `Object.prototype.toString.call(v) === '[object Date]'`를 씁니다(vm 경계에서 `instanceof`가 실패함).
 - 템플릿은 스크립트로 다시 만든 뒤, 샘플 데이터를 넣고 LibreOffice headless로 재계산해서 요약 탭 값이 맞는지 확인합니다.
